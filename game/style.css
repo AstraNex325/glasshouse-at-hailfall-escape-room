@@ -1,0 +1,114 @@
+/* THE GLASSHOUSE AT HAILFALL — bright cream / leaf green / brass.
+   Big type, lit HUD, nothing murky: readability is the whole point. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f6efdc; color: #24351f;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex; justify-content: center;
+}
+#app { width: 1280px; max-width: 100vw; padding: 7px 14px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.title { font-size: 24px; font-weight: bold; letter-spacing: .5px; color: #1e5631; }
+.title small { display: block; font-size: 15px; font-weight: normal; color: #7a4a12; }
+.gauges { margin-left: auto; display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  background: #fffdf2; border: 2px solid #b8860b; border-radius: 999px;
+  padding: 4px 10px; font-size: 15.5px; white-space: nowrap;
+}
+.chip.warn { background: #fdecea; border-color: #c0392b; color: #922b21; }
+.chip.lock.open { background: #e2f4e5; border-color: #2f8f57; }
+.chip.lock.shut { background: #fdecea; border-color: #c0392b; }
+.chip.prog { background: #eaf3ff; border-color: #2e6b8f; font-weight: bold; }
+nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 6px 0; }
+.spacer { flex: 1; }
+.tab, .btn {
+  font: inherit; font-size: 15px; cursor: pointer; border-radius: 999px; white-space: nowrap;
+  border: 2px solid #2e6b4f; background: #ffffff; color: #1e5631; padding: 5px 11px;
+}
+.tab.on { background: #2e6b4f; color: #ffffff; font-weight: bold; }
+.tab:hover, .btn:hover { filter: brightness(1.06); }
+.btn.go { background: #2f8f57; color: #fff; font-weight: bold; }
+.scene {
+  position: relative; border: 5px solid #2e6b4f; border-radius: 18px;
+  overflow: hidden; background: #eaf6ee; line-height: 0;
+}
+.scene svg { width: 100%; height: auto; display: block; }
+.roomtag {
+  position: absolute; left: 14px; bottom: 12px; line-height: 1.25;
+  background: rgba(255,253,242,.94); border: 2px solid #b8860b; border-radius: 12px;
+  padding: 7px 14px; font-size: 18px; max-width: 62%;
+}
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  font: inherit; font-size: 16.5px; font-weight: bold; cursor: pointer;
+  background: rgba(255,253,242,.93); color: #1e5631;
+  border: 2.5px solid #b8860b; border-radius: 999px; padding: 6px 14px;
+  box-shadow: 0 2px 8px rgba(60,40,0,.25); white-space: nowrap;
+}
+.hotspot:hover { background: #fff3c4; transform: translate(-50%,-50%) scale(1.07); }
+footer { display: flex; gap: 12px; margin-top: 8px; align-items: stretch; }
+.inventory {
+  flex: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: #fffdf2; border: 3px solid #b8860b; border-radius: 14px; padding: 9px 12px;
+}
+.invlabel { font-weight: bold; font-size: 16px; color: #7a4a12; }
+.slot {
+  font: inherit; font-size: 16px; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  background: #eef7ea; border: 2.5px solid #2e6b4f; border-radius: 12px; padding: 7px 12px;
+}
+.slot .icon { font-size: 23px; }
+.slot.sel { background: #ffe9a8; border-color: #c0392b; }
+.empty { font-size: 16px; color: #6b7a63; }
+.message {
+  flex: 1; background: #1e5631; color: #fdf6d8; border-radius: 14px;
+  padding: 9px 14px; font-size: 17px; line-height: 1.4; display: flex; align-items: center;
+}
+.overlay {
+  position: fixed; inset: 0; background: rgba(30,50,35,.45);
+  display: flex; align-items: center; justify-content: center; z-index: 9;
+}
+.overlay.dawn { background: rgba(255,190,80,.35); }
+.card {
+  background: #fffdf2; border: 4px solid #b8860b; border-radius: 20px;
+  padding: 24px 30px; width: 460px; max-width: 94vw; max-height: 92vh; overflow: auto;
+  box-shadow: 0 14px 44px rgba(0,0,0,.35); font-size: 18px; line-height: 1.45;
+}
+.card.wide { width: 720px; }
+.card h2 { margin: 0 0 10px; color: #1e5631; font-size: 27px; }
+.card h3 { color: #7a4a12; margin: 14px 0 6px; }
+.entry {
+  font-size: 44px; letter-spacing: 16px; text-align: center; font-weight: bold;
+  background: #24351f; color: #ffd75e; border-radius: 12px; padding: 8px 0 8px 16px; margin: 10px 0;
+}
+.padgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 12px 0; }
+.pad {
+  font: inherit; font-size: 24px; font-weight: bold; cursor: pointer;
+  background: #fdf6d8; border: 3px solid #b8860b; border-radius: 12px; padding: 12px 0;
+}
+.pad:hover { background: #ffe9a8; }
+.pad.go { background: #2f8f57; color: #fff; grid-column: span 2; }
+.wheels { display: flex; gap: 26px; justify-content: center; margin: 14px 0; }
+.wheel { text-align: center; }
+.wheel .pad { width: 84px; padding: 6px 0; font-size: 20px; }
+.dialnum {
+  font-size: 58px; font-weight: bold; width: 92px; height: 92px; line-height: 92px;
+  background: #f7d774; border: 6px solid #8a6238; border-radius: 50%; margin: 8px 0; color: #5b3a08;
+}
+.clue { background: #eef7ea; border-left: 6px solid #2f8f57; border-radius: 8px; padding: 5px 12px; margin: 6px 0; font-size: 16.5px; }
+.clue p { margin: 3px 0; }
+.chain { columns: 2; font-size: 15px; margin: 4px 0 12px; padding-left: 22px; }
+.chain .done { color: #2f8f57; font-weight: bold; }
+.choices { display: flex; gap: 16px; margin: 14px 0; }
+.choice {
+  flex: 1; font: inherit; text-align: left; cursor: pointer; font-size: 17.5px; line-height: 1.45;
+  background: #eef7ea; border: 3.5px solid #2e6b4f; border-radius: 16px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.choice:hover { background: #fff3c4; border-color: #b8860b; }
+.choice b { font-size: 21px; color: #1e5631; }
+.choice .price { color: #922b21; font-weight: bold; }
+.debrief { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0; }
+.debrief span {
+  background: #eaf3ff; border: 2px solid #2e6b8f; border-radius: 999px; padding: 6px 14px; font-size: 17px;
+}
+.fine { color: #7a4a12; font-style: italic; font-size: 16.5px; }
